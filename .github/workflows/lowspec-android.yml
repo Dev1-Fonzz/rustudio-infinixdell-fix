@@ -75,10 +75,12 @@ jobs:
             echo "No signing secrets set: using a debug key for this run."
           fi
 
+      # Always higher than the last build so Android accepts it as an update
+      # (workflow expressions cannot add numbers, so the shell does it).
+      - name: Set versionCode
+        run: echo "ANDROID_VERSION_CODE=$((1103000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+
       - name: Build Android APK
-        env:
-          # Always higher than the last build so Android accepts it as an update.
-          ANDROID_VERSION_CODE: ${{ 1103000 + github.run_number }}
         run: |
           chmod +x tools/android/build-apk.sh
           case "${{ inputs.abi }}" in
